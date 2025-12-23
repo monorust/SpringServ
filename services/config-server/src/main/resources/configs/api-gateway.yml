@@ -1,0 +1,50 @@
+spring:
+    security:
+        oauth2:
+            resourceserver:
+                jwt:
+                    issuer-uri: http://keycloak:8080/realms/microservices
+                    jwk-set-uri: http://keycloak:8080/realms/microservices/protocol/openid-connect/certs
+    cloud:
+        config:
+            override.system-properties: false
+        gateway:
+            discovery:
+                locator:
+                    enabled: true
+            routes:
+              - id: client-service
+                uri: lb://CLIENT-SERVICE
+                predicates:
+                  - Path=/api/v1/client/**
+              - id: policy-service
+                uri: lb://POLICY-SERVICE
+                predicates:
+                  - Path=/api/v1/policy/**
+              - id: contract-service
+                uri: lb://CONTRACT-SERVICE
+                predicates:
+                  - Path=/api/v1/contract/**
+              - id: payment-service
+                uri: lb://PAYMENT-SERVICE
+                predicates:
+                  - Path=/api/v1/payment/**
+              - id: claim-service
+                uri: lb://CLAIM-SERVICE
+                predicates:
+                  - Path=/api/v1/claim/**
+            
+management:
+    tracing:
+        sampling:
+            probability: 1.0
+
+eureka:
+    instance:
+        hostname: localhost
+    client:
+        serviceUrl:
+            defaultZone: http://localhost:8761/eureka
+
+server:
+    port: 8222

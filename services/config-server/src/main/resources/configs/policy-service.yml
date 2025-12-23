@@ -1,0 +1,29 @@
+spring:
+    cloud:
+        config:
+            override.system-properties: false
+    datasource:
+        url: jdbc:postgresql://localhost:5432/policy
+        username: postgres
+        password: postgres
+        driver-class-name: org.postgresql.Driver
+    jpa:
+        hibernate:
+            ddl-auto: update
+        database: postgresql
+        database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+management:
+    tracing:
+        sampling:
+            probability: 1.0
+
+eureka:
+    instance:
+        hostname: localhost
+    client:
+        serviceUrl:
+            defaultZone: http://localhost:8761/eureka
+
+server:
+    port: 8085
